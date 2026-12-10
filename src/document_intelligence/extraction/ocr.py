@@ -47,10 +47,13 @@ def extract_ocr_page(
         if confidence < 0:
             continue
 
-        x0 = results["left"][i]
-        y0 = results["top"][i]
-        x1 = x0 + results["width"][i]
-        y1 = y0 + results["height"][i]
+        #convert Pixels to pdf points: coordinate normalization
+        scale = dpi / 72
+
+        x0 = results["left"][i] / scale
+        y0 = results["top"][i] / scale
+        x1 = (results["left"][i] + results["width"][i]) / scale
+        y1 = (results["top"][i] + results["height"][i]) / scale
 
         extracted_words.append(
             ExtractedWord(
